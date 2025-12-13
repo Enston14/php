@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Угадайка</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
+          integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" type="text/css"/>
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .game-card {
+            margin-top: 50px;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card-header {
+            background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border-bottom: none;
+        }
+        
+        .btn-group {
+            width: 100%;
+        }
+        
+        .btn {
+            border-radius: 10px;
+        }
+        
+        .btn-info {
+            background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+        
+        .btn-success {
+            background: linear-gradient(to right, #42e695 0%, #3bb2b8 100%);
+            color: white;
+        }
+        
+        #rangeCollapse .card {
+            border: 2px dashed #4facfe;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="row game-card align-items-center">
+        <div class="col col-md-4 offset-md-4">
+            <div class="card text-center">
+                <div class="card-header">
+                    <p class="m-0">Вопрос №<span id="orderNumberField">1</span></p>
+                </div>
+                <div class="card-body">
+                    <div class="row no-gutters">
+                        <div class="col">
+                            <h3 class="card-title m-0"><span id="answerField">Выберите диапазон для начала игры</span></h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="btn-group">
+                        <button class="btn btn-info" id="btnLess">&#129047;<br>меньше</button>
+                        <button class="btn btn-success btn-lg" id="btnEqual">Верно!</button>
+                        <button class="btn btn-info" id="btnOver">больше<br>&#129045;</button>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button class="btn btn-link" id="btnRetry" data-toggle="collapse" data-target="#rangeCollapse">
+                        Заново
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Collapse-блок для смены диапазона -->
+<div class="container mt-3">
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+            <div class="collapse" id="rangeCollapse">
+                <div class="card card-body mb-3">
+                    <h5>Изменить диапазон</h5>
+                    <div class="form-group">
+                        <label for="newMinInput">Минимум:</label>
+                        <input type="number" class="form-control" id="newMinInput" value="0" min="-999" max="999">
+                    </div>
+                    <div class="form-group">
+                        <label for="newMaxInput">Максимум:</label>
+                        <input type="number" class="form-control" id="newMaxInput" value="100" min="-999" max="999">
+                    </div>
+                    <div class="alert alert-warning" id="validationAlert" style="display: none;"></div>
+                    <button class="btn btn-success" id="applyRangeBtn">Применить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно для начала игры -->
+<div class="modal fade" id="startModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Начало игры</h5>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="minInput">Минимум (от -999 до 999):</label>
+                    <input type="number" class="form-control" id="minInput" value="0" min="-999" max="999">
+                </div>
+                <div class="form-group">
+                    <label for="maxInput">Максимум (от -999 до 999):</label>
+                    <input type="number" class="form-control" id="maxInput" value="100" min="-999" max="999">
+                </div>
+                <div class="alert alert-info" id="rangeAlert" style="display: none;"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" id="startGameBtn">Начать</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно для сообщений -->
+<div class="modal fade" id="messageModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Сообщение</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="messageText"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+<script src="script.js"></script>
+
+<script>
+    // Показываем стартовое модальное окно при загрузке
+    $(document).ready(function() {
+        $('#startModal').modal({ backdrop: 'static', keyboard: false });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор случайных пользователей</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
+          integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" type="text/css"/>
+</head>
+<body>
+<div class="container">
+    <div class="row game-card align-items-center">
+        <div class="col col-md-10 offset-md-1 col-lg-8 offset-lg-2">
+            <div class="card text-center">
+                <div class="card-header">
+                    <p class="m-0">✨ Генератор случайных пользователей ✨</p>
+                </div>
+                <div class="card-body">
+                    <div class="user-info mb-4">
+                        <div class="card-title mb-3">
+                            <span id="surnameOutput" class="text-primary">Генерация фамилии</span>
+                            <span id="firstNameOutput" class="text-success">Иван</span>
+                            <span id="patronymicOutput" class="text-warning">Отчество</span>
+                        </div>
+                        
+                        <h5 class="mb-3">
+                            🎯 Профессия: <span id="professionOutput" class="text-info">Профессия</span>
+                        </h5>
+                        
+                        <div class="user-details">
+                            <span id="genderOutput" class="font-weight-bold">👤 Генерация пола</span>
+                            <span class="mx-2">•</span>
+                            <span>📅 Дата рождения:</span>
+                            <span id="birthDateOutput" class="text-secondary">Генерация даты рождения</span>
+                        </div>
+                    </div>
+                    
+                    <div class="controls mt-4">
+                        <!-- Кнопки будут добавлены через JavaScript -->
+                    </div>
+                </div>
+                <div class="card-footer text-muted">
+                    🎲 Нажмите пробел для быстрой генерации новых данных 🎲
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="personGenerator.js"></script>
+<script src="init.js"></script>
+</body>
+</html>

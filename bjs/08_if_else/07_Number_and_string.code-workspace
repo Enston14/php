@@ -1,0 +1,16 @@
+{
+	"folders": [
+		{
+			"path": "../07_Number_and_string"
+		},
+		{
+			"path": "."
+		},
+		{
+			"path": "../10_function_object"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "07_Number_and_string"
+	}
+}

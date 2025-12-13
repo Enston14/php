@@ -1,0 +1,49 @@
+/* Стили для модальных окон и collapse */
+.modal-content {
+    border-radius: 15px;
+    border: none;
+}
+
+.modal-header {
+    background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    border-radius: 15px 15px 0 0;
+}
+
+#rangeCollapse .card {
+    border: 2px dashed #4facfe;
+    border-radius: 10px;
+}
+
+#rulesCollapse .card {
+    border: 2px solid #42e695;
+    border-radius: 10px;
+}
+
+/* Анимация для collapse */
+.collapsing {
+    transition: height 0.3s ease;
+}
+
+/* Стили для кнопок в collapse */
+#applyRangeBtn {
+    background: linear-gradient(to right, #42e695 0%, #3bb2b8 100%);
+    border: none;
+    color: white;
+    font-weight: bold;
+}
+
+@media (max-width: 576px) {
+    .modal-dialog {
+        margin: 10px;
+    }
+    
+    .form-row {
+        flex-direction: column;
+    }
+    
+    .form-group.col-md-6 {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+}
